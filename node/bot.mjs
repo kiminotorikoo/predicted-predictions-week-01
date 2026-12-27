@@ -57,7 +57,7 @@ async function main() {
 
   // Candidate favourite sides from Polymarket's most traded markets.
   const candidates = [];
-  for (let offset = 0; offset < 500; offset += 100) {
+  for (let offset = 0; offset < 1000; offset += 100) {
     const markets = await pub(`https://gamma-api.polymarket.com/markets?active=true&closed=false&order=volume24hr&ascending=false&limit=100&offset=${offset}`);
     for (const m of markets) {
       const tokens = list(m.version === 'v2' ? m.positionIds : m.clobTokenIds);
@@ -85,7 +85,7 @@ async function main() {
     const ask = Math.min(...(b.asks || []).map((l) => Number(l.price)));
     if (!Number.isFinite(bid) || !Number.isFinite(ask)) continue;
     // Near-certain favourite, tight book: carry toward $1 settlement.
-    if (ask >= 0.90 && ask <= 0.985 && ask - bid <= 0.02) picks.push({ ...c, bid, ask });
+    if (ask >= 0.85 && ask <= 0.99 && ask - bid <= 0.03) picks.push({ ...c, bid, ask });
   }
   picks.sort((a, b) => b.volume - a.volume);
   const chosen = picks.slice(0, MAX_PICKS);
